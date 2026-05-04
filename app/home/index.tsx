@@ -36,26 +36,31 @@ const HomeScreen = () => {
           {/* Popular */}
           <MovieHorizontalList
             title="Peliculas Populares"
-            movies={popularQuery.data ?? []}
+            movies={popularQuery.data?.pages.flat() ?? []}
+            loadNextPage={() => popularQuery.fetchNextPage()}
           />
 
           {/* Top Rated */}
           <MovieHorizontalList
             title="Mejores calificadas"
-            movies={topRatedQuery.data ?? []}
+            movies={topRatedQuery.data?.pages.flat() ?? []}
+            loadNextPage={() => topRatedQuery.fetchNextPage()}
           />
           {/* Coming soon */}
           <MovieHorizontalList
             title="Próximamente en cines"
-            movies={upcomingQuery.data ?? []}
+            movies={upcomingQuery.data?.pages.flat() ?? []}
+            loadNextPage={() => upcomingQuery.fetchNextPage()}
           />
           <MovieHorizontalList
             title="Próximamente en cines"
-            movies={upcomingQuery.data ?? []}
+            movies={upcomingQuery.data?.pages.flat() ?? []}
+            loadNextPage={() => upcomingQuery.fetchNextPage()}
           />
           <MovieHorizontalList
             title="Próximamente en cines"
-            movies={upcomingQuery.data ?? []}
+            movies={upcomingQuery.data?.pages.flat() ?? []}
+            loadNextPage={() => upcomingQuery.fetchNextPage()}
           />
         </View>
       </View>

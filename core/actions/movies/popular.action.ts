@@ -1,10 +1,19 @@
 import { movieApi } from "@/core/api/movie-api";
 import { MovieDBMoviesResponse } from "@/infrastructure/interfaces/moviedb-response";
 import { MovieMapper } from "@/infrastructure/mappers/movie.mapper";
+import { Options } from "./types/options.types";
 
-export const popularMoviesAction = async () => {
+export const popularMoviesAction = async ({
+  page = 1,
+  limit = 10,
+}: Options) => {
   try {
-    const { data } = await movieApi.get<MovieDBMoviesResponse>("/popular");
+    const { data } = await movieApi.get<MovieDBMoviesResponse>("/popular", {
+      params: {
+        page: page,
+        limit: limit,
+      },
+    });
 
     const movies = data.results.map((movie) =>
       MovieMapper.fromTheMovieDBToMovie(movie),
